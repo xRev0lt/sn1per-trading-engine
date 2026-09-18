@@ -1,0 +1,34 @@
+instrument:
+  root: WIN
+strategy:
+  target_points: 50
+  stop_points: 25
+  long_threshold: 0.60
+  short_threshold: 0.60
+execution:
+  quantity: 1
+  max_positions: 1
+  demo_mode: POST_FILL_STOPS
+  real_mode: PRE_ATTACH_STOPS
+exploration:
+  enabled: true
+  min_probability: 0.52
+  # Empirical exploratory calibration; standard strategy thresholds remain unchanged.
+  long_threshold: 0.38
+  short_threshold: 0.32
+  long_edge: 0.10
+  short_edge: 0.10
+  post_exit_cooldown_seconds: 2
+model:
+  active: auto
+storage:
+  data_dir: ./data
+  status_file: sn1per_status.json
+learning:
+  minimum_real_experience: 1
+  minimum_score_improvement: 0.02
+  severe_regression_tolerance: 0.20
+mt5:
+  terminal: auto
+  # Externally managed authoritative JSON: session_id, open/close UTC, source, provenance.
+  session_context_file: null

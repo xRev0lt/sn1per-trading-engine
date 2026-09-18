@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environments and local tooling
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.ai-squad/
+.codex/
+
+# IDE, OS, and machine-local state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.local.*
+*.machine.*
+*.session.*
+
+# Browser and test-run captures
+playwright-report/
+test-results/
+coverage/
+*.har
+
+# Sn1per runtime artifacts
+data/
+models/
+runs/
+logs/
+profiles/
+*.profile.json
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+*.ubj
+*.jsonl
+*.tmp
+*.lock
+data/.model_live*.tmp
+data/.model_live*.json.*.tmp
+sn1per_status.json
+*.ex5
+*.log
+
+# Build output
+build/
+dist/

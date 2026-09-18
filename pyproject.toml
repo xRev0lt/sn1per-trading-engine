@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sn1per-trading-engine"
+version = "0.1.0"
+description = "Local-first, modular trading and machine-learning engine."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+    "polars>=1.0",
+    "tzdata>=2024.1",
+    "scikit-learn>=1.5",
+    "typer>=0.16",
+    "streamlit>=1.63,<2",
+    "xgboost>=2.1",
+]
+
+[project.scripts]
+sn1per = "sn1per.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+mt5 = [
+    "MetaTrader5>=5.0.45; platform_system == 'Windows'",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sn1per"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
